@@ -28,7 +28,8 @@ Every active keyword counts toward the plan's keyword limit, so each one has to 
   plan has room. Neither charges.
 - `delete_keyword` erases the keyword and every mention it produced. There is no undo, so prefer
   disabling.
-- A full plan leaves new keywords `PENDING`. Disabling a weak keyword can free room for a better
-  one. Otherwise only the user can raise the limit, in the RedReplier app.
+- A full plan leaves new keywords `PENDING`. Disabling a weak keyword frees its slot, and a
+  pending keyword moves into it at once. Otherwise only the user can raise the limit, in the
+  RedReplier app.
 
 Suggest changes as a short list (keyword, why, expected effect) and apply them after a "yes".

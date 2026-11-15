@@ -9,7 +9,7 @@ description: >
   watches, or set mention email alerts. Trigger it even for short asks like "any new leads?", "what
   are people saying about us on Reddit", "draft a reply to that HN thread", "add the keyword
   'hubspot alternative'" or "stop tracking that keyword".
-last-updated: 2026-09-27
+last-updated: 2026-11-16
 ---
 
 # RedReplier
@@ -65,7 +65,8 @@ Start with `list_websites` when you need website or keyword IDs.
    - `DISABLED`: paused. Keeps its stored mentions.
    - `SUSPENDED`: the grader judged it too noisy. Fix it with `edit_keyword`.
 3. **Plan limits.** The plan sets how many keywords can be active and how many websites the account
-   can have. Keywords over the limit stay `PENDING`. No tool charges, upgrades or changes the
+   can have. Keywords over the limit stay `PENDING` until a slot frees up: disabling or deleting a
+   keyword, or deleting a website, promotes pending keywords into the freed slot. No tool charges, upgrades or changes the
    subscription. Only the user can change the plan, in the RedReplier app.
 4. **Mentions.** Matched posts and comments, each with a score, source, matched keyword, content and
    `url`. On request RedReplier adds a relevance reason, tags and a drafted reply. You triage them
@@ -81,8 +82,8 @@ Start with `list_websites` when you need website or keyword IDs.
    The score is a first pass, not the verdict.
 3. For the few worth acting on, call `explain_mention`. It returns `relevanceReason`, `tags` and a
    drafted reply in `aiReplySuggestion`, generating them on first call. It is slow, so never run it
-   across a whole list. It needs the website to have a description, and returns `null` for an
-   unknown ID.
+   across a whole list. It needs the website to have a description, and an unknown ID returns
+   404.
 4. Present the leads (see Output style) and draft replies on request.
 
 Useful filters on `list_mentions` and `count_mentions`:
@@ -110,7 +111,8 @@ for the other sources.
 can move to any other, so triage is fully reversible. Triage what the user asks you to and never
 approve a mention you have not read. Call `explain_mention` first when a score looks wrong for a
 borderline lead. When the user keeps rejecting the same kind of mention, suggest tightening the
-keyword or the website description.
+keyword or the website description, or adding the word that marks them to the site's ignore list
+with `update_website`.
 
 ## Drafting replies
 
@@ -119,19 +121,26 @@ posts the reply on the network in their own name.
 
 ## Websites
 
-- `list_websites` is not a plain read. It also activates pending keywords that fit the plan and
-  queues searches. It never charges. Use `get_website` (`websiteId`) to re-read one site you know.
+- `list_websites` only reads. It returns every site with its keywords and `ignoredKeywords`. Use
+  `get_website` (`websiteId`) to re-read one site you know.
 - `create_website` takes `url` and optional `name`, `keywords` and `description`. A domain already
   on the account returns 400. Re-adding a deleted domain revives the old record. Without a
   description the server scrapes the URL to write one, spending one AI generation from the monthly
   quota. If the response shows `description: null`, draft one with `analyze_website` and save it
-  with `update_website`. Initial keywords are stored `PENDING` until `list_websites` or
-  `add_keywords` promotes the ones that fit.
+  with `update_website`. Initial keywords are stored `PENDING` until `add_keywords` or a freed slot
+  promotes the ones that fit.
 - `analyze_website` (`url`) returns `{ description }` without changing anything. It spends one AI
   generation from the monthly quota. Show the draft and save it after a "yes".
-- `update_website` takes `websiteId` and optional `name` and `description`. Omitted fields keep
-  their value, and an empty description clears it. Mentions already scored are not rescored. When
-  scores look wrong across the board, a vague description is the usual cause.
+- `update_website` takes `websiteId` and optional `name`, `description` and `ignoredKeywords`.
+  Omitted fields keep their value, and an empty description clears it. Mentions already scored are
+  not rescored. When scores look wrong across the board, a vague description is the usual cause.
+- `ignoredKeywords` is the site's ignore list: up to 100 words or phrases, 255 characters each. A
+  mention whose title or text contains one, ignoring case, leaves every mention list and count, and
+  new matches are hidden as they arrive. Sending it replaces the whole list, so to add or remove one
+  entry, read the current `ignoredKeywords` with `get_website`, edit that list and send all of it
+  back. `[]` clears it and brings every hidden mention back. Confirm with the user before removing
+  entries. When the user keeps rejecting the same kind of mention, such as job posts, offer to add
+  the word that marks them.
 - `delete_website` (`websiteId`) stops all monitoring for the site. There is no restore tool.
   Confirm with the user first and name the domain, not only the ID.
 
