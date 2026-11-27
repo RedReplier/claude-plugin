@@ -1,15 +1,8 @@
 ---
 name: redreplier
-description: >
-  Find and triage leads from public conversations on Reddit, Hacker News, X (Twitter), Bluesky and
-  Facebook through the RedReplier MCP tools. RedReplier matches the user's keywords and scores every mention
-  0-100 for relevance. Use this skill WHENEVER the user asks about new mentions or leads, wants the
-  best conversations to reply to, asks why a mention scored high or low, wants a reply drafted for a
-  thread, wants to approve or reject mentions, add or change the websites and keywords RedReplier
-  watches, or set mention email alerts. Trigger it even for short asks like "any new leads?", "what
-  are people saying about us on Reddit", "draft a reply to that HN thread", "add the keyword
-  'hubspot alternative'" or "stop tracking that keyword".
-last-updated: 2026-11-16
+description: Find and triage leads from public conversations on Reddit, Hacker News, X (Twitter), Bluesky and Facebook through the RedReplier MCP tools. RedReplier matches the user's keywords and scores every mention 0-100 for relevance. Use this skill WHENEVER the user asks about new mentions or leads, wants the best conversations to reply to, asks why a mention scored high or low, wants a reply drafted for a thread, wants to approve or reject mentions, add or change the websites and keywords RedReplier watches, or set mention email alerts. Trigger it even for short asks like "any new leads?", "what are people saying about us on Reddit", "draft a reply to that HN thread", "add the keyword 'hubspot alternative'" or "stop tracking that keyword".
+metadata:
+  last-updated: 2026-11-16
 ---
 
 # RedReplier
