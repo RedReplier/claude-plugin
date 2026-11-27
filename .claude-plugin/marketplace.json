@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Monitor Reddit, Hacker News, X, Bluesky, and Facebook for keyword mentions of your product, triage AI-scored leads, and manage alerts from your AI agent.",
-    "version": "1.6.1"
+    "version": "1.6.2"
   },
   "plugins": [
     {
       "name": "redreplier",
       "source": "./",
       "description": "Monitor Reddit, Hacker News, X, Bluesky, and Facebook for keyword mentions of your product, triage AI-scored leads, and manage alerts from your AI agent.",
-      "version": "1.6.1",
+      "version": "1.6.2",
       "author": {
         "name": "RedReplier",
         "url": "https://redreplier.com"
