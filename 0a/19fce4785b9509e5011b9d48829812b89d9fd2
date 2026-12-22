@@ -1,0 +1,21 @@
+.claude-plugin/marketplace.json
+  s_503a074ff52fa7::t_46e56a254d42ae 9,16
+.claude-plugin/plugin.json
+  s_503a074ff52fa7::t_f1239a7d8eeb26 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0a19fce4785b9509e5011b9d48829812b89d9fd2",
+  "prompts": {},
+  "sessions": {
+    "s_503a074ff52fa7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ccc558f7-ac40-497a-a316-9abb6e2d85f8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
